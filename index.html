@@ -1,377 +1,413 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<title>Rutina</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rutina UL + PPL</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Rutina">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rutina">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAADFBMVEWHrMIaGRkZGRkSEA+vILpzAAABw0lEQVR42u3Yv0sDMRQH8G/qVbQUWhAHdXFy7uDgeJOLS4d6IlUnJycnB/8FF9dWJ38NrYOCOJ8gIk5dhIp/gCAItdoq9tq4FO/FhBxFhQovUEhePw0h95q+VJTQQ4uBNWvWrFmzZs36R1qWfQNQok7YrZfeznRdLz1cmvS4N5x0tamVKNH3ZXFX+a7bW74oGNYt1yF3tYUM+JAVg34BcKBrAL5BV7vvqe26O49pv580HQCoGXTQfaktA6Dd/1nVOlGHx1Z9s6MMz/dtWm6s0TyUxRVVO+pn8xc0VTpzfsEyd9xXUqXpw7Xod4CuVAIViw6AVzKs9rTfAZ9VrPtNO1qkHHYnInWMXGaft6N00yPHSeTcrTI/S9a/rVMybLXIHOx4vXwbMB92r3i/Wf8r7UTqNOlP2/UQMEaGDWDSVg9C0II94SJr07ce/amJHS5kbOsu7tECUGwe+TY9tawMZxdt1SNGc2rtmev/J+8YT66KcgtS5x4xpkraoGeUmw1NFdN9pw1gSdMNJUq0C7Gq6YQSFV/liEzO5VP6bTTIk2i4C+JRfpxqc4sEjZI9G/TiWX2LmzQq+F9+1qxZs2bNmvWf60+KxXwY7H8/owAAAABJRU5ErkJggg==">
-<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAADFBMVEWHrMIaGRkZGRkSEA+vILpzAAABw0lEQVR42u3Yv0sDMRQH8G/qVbQUWhAHdXFy7uDgeJOLS4d6IlUnJycnB/8FF9dWJ38NrYOCOJ8gIk5dhIp/gCAItdoq9tq4FO/FhBxFhQovUEhePw0h95q+VJTQQ4uBNWvWrFmzZs36R1qWfQNQok7YrZfeznRdLz1cmvS4N5x0tamVKNH3ZXFX+a7bW74oGNYt1yF3tYUM+JAVg34BcKBrAL5BV7vvqe26O49pv580HQCoGXTQfaktA6Dd/1nVOlGHx1Z9s6MMz/dtWm6s0TyUxRVVO+pn8xc0VTpzfsEyd9xXUqXpw7Xod4CuVAIViw6AVzKs9rTfAZ9VrPtNO1qkHHYnInWMXGaft6N00yPHSeTcrTI/S9a/rVMybLXIHOx4vXwbMB92r3i/Wf8r7UTqNOlP2/UQMEaGDWDSVg9C0II94SJr07ce/amJHS5kbOsu7tECUGwe+TY9tawMZxdt1SNGc2rtmev/J+8YT66KcgtS5x4xpkraoGeUmw1NFdN9pw1gSdMNJUq0C7Gq6YQSFV/liEzO5VP6bTTIk2i4C+JRfpxqc4sEjZI9G/TiWX2LmzQq+F9+1qxZs2bNmvWf60+KxXwY7H8/owAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACYUlEQVR4Xu3dQVLCQBRAQbS8BNz/bJzDhRsXCj6HhBnSvQ5lMXxeQqaQt/P5fIKfvFsWfmM4MBx0yoFy0CkHykGnHCgHnXKgHHTKgXLQKQfKQaccKAedcqAcdMqBctApB8pBpxwoB51yoBx0yoFy0CkHykGnHCgHnXKgHHTKgXLQKQfKQaccKAedcqAcdMqBctApB8pBpxwoB51yoBx0yoFy0CkHykGnHCgH3Ud/yJDr9Xr78ZfLZegPLG6q9Xnb7efK7z7t7w44IhOuj2sOnn3Nkd4Wp1M+fnVzro9y8OxysCLlQDnolAPloFMOlIPuMXsrN+7hHPBG+J42XfnRvZV6a+/vDjVVcy6jaw62uebYbt55lJHXSDnYphy8NuVAOeiUA+WgUw6Ug045UA66x+zKbmTk1u9Cpt1inPe0cpDJmPlLOvMOB09nOHBBSqccKAedcqAcdMqBctApBwuWY9odh4eb9plOvfE27aodhNMKC55WeDrlQDnolAPloFMOlINOOVAOuqFyuL09v5HXaGg4eG2jG29fg3n3v2Ee5xtKu/njyo8YHY4vI+1ixKYr77SCTyt0yoFy0CkHykGnHCgH3U7lqPdq6vGrq8+3Hv8/Ow0HKxr9Ga/q7ibLPu+JaU21PnsPBwtxWsGnFTrlQDnolAPloFMOlINOOVAOOuVAOeiUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlIPuEwNeRh/SBYlWAAAAAElFTkSuQmCC">
 <style>
-:root { color-scheme: light; }
-
-/* Layout: columna angosta tipo página de Notion, bloques sin tarjetas, tags de color suave, callout para el hombro */
 :root {
-  --bg: #FFFFFF;
-  --fg: #37352F;
-  --muted: #787774;
-  --line: #E9E9E7;
-  --hover: #F7F6F3;
-  --accent: #2383E2;
-  --tag-bg: #E3E2E0;
-  --tag-fg: #37352F;
-  --blue-bg: #D3E5EF;
-  --blue-fg: #183347;
-  --orange-bg: #FADEC9;
-  --orange-fg: #5D1715;
-  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bg: #FFFFFF; --ink: #37352F; --muted: #787774; --line: #E9E9E7; --hover: #F7F7F5;
+  --callout: #F1F1EF; --accent: #2383E2; --warn: #D9730D; --ok: #0F7B6C;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #191919; --fg: #E6E6E4; --muted: #9B9A97; --line: #2F2F2F; --hover: #252525;
-    --accent: #529CCA; --tag-bg: #373737; --tag-fg: #E6E6E4;
-    --blue-bg: #1F3A4D; --blue-fg: #A8D5F0; --orange-bg: #4A3220; --orange-fg: #FFC48A;
-    color-scheme: dark;
+    --bg: #191919; --ink: #EBEBEA; --muted: #9B9A97; --line: #2F2F2F; --hover: #252525;
+    --callout: #252525; --accent: #529CCA; --warn: #FFA344; --ok: #4DAB9A; color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
-  --bg: #191919; --fg: #E6E6E4; --muted: #9B9A97; --line: #2F2F2F; --hover: #252525;
-  --accent: #529CCA; --tag-bg: #373737; --tag-fg: #E6E6E4;
-  --blue-bg: #1F3A4D; --blue-fg: #A8D5F0; --orange-bg: #4A3220; --orange-fg: #FFC48A;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
 body {
-  background: var(--bg); color: var(--fg);
-  font-family: var(--font); font-size: 16px; line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 48px 96px;
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.5;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
 }
 .wrap { max-width: 720px; margin: 0 auto; }
-h1, h2, h3 { font-family: var(--font); margin: 0; line-height: 1.2; text-wrap: balance; letter-spacing: -0.01em; }
-h1 { font-size: 40px; font-weight: 700; }
-h2 { font-size: 30px; font-weight: 700; }
-h3 { font-size: 18px; font-weight: 600; }
-.sub { color: var(--muted); margin: 10px 0 0; max-width: 62ch; }
-.label { font-size: 13px; color: var(--muted); font-weight: 500; }
-
-.tabs-band { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); margin-top: 28px; border-bottom: 1px solid var(--line); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-.tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.tab {
-  font: 500 15px var(--font); padding: 8px 0 7px; border: 0; border-bottom: 2px solid transparent;
-  background: transparent; color: var(--muted); cursor: pointer; min-width: 0; border-radius: 4px 4px 0 0;
-}
-.tab:hover { background: var(--hover); }
-.tab small { display: block; font: 400 11px var(--font); color: var(--muted); margin-top: 1px; }
-.tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--fg); font-weight: 600; }
-.tab.rest { color: var(--muted); }
-.tab:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.day-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; margin: 32px 0 4px; }
-.pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.pill { font: 500 12px var(--font); border-radius: 3px; padding: 1px 6px; background: var(--tag-bg); color: var(--tag-fg); }
-.pill.heavy { background: var(--blue-bg); color: var(--blue-fg); }
-
-.block { margin-top: 28px; }
-.block-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 4px 8px; border-bottom: 1px solid var(--line); }
-.row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 8px; align-items: start; padding: 7px 4px; border-radius: 4px; }
-.row:hover { background: var(--hover); }
-.row input[type=checkbox] { width: 16px; height: 16px; margin: 4px 0 0; accent-color: var(--accent); }
+h1 { font-size: 30px; line-height: 1.15; margin: 4px 0 2px; font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: 22px; margin: 0; font-weight: 700; letter-spacing: -.01em; }
+h3 { font-size: 16px; margin: 0; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.label { font-size: 12px; color: var(--muted); font-weight: 500; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+button { font-family: inherit; color: inherit; }
+.btn { font: 500 13px var(--font); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.btn.on { color: var(--ok); border-color: var(--ok); }
+.seg { display: flex; gap: 2px; margin: 14px 0 0; border-bottom: 1px solid var(--line); }
+.seg button { font: 500 15px var(--font); background: none; border: 0; padding: 8px 12px; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.seg button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabs-band { position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 5; padding: 10px 0 8px; }
+.tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.tab { font: 500 14px var(--font); padding: 7px 0; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; min-width: 0; }
+.tab small { display: block; font-size: 10px; margin-top: 1px; opacity: .85; }
+.tab[aria-selected="true"] { background: var(--callout); color: var(--ink); border-color: var(--line); }
+.tab.today::after { content: ""; display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); margin: 2px auto 0; }
+.callout { display: flex; gap: 10px; background: var(--callout); border-radius: 6px; padding: 12px 14px; margin-top: 12px; font-size: 15px; }
+.callout .ic { font-size: 18px; line-height: 1.4; }
+.callout b { font-weight: 600; }
+.day-head { margin: 16px 0 4px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pill { font-size: 12px; border: 1px solid var(--line); border-radius: 4px; padding: 1px 8px; color: var(--muted); }
+.pill.heavy { color: var(--warn); border-color: var(--warn); }
+.block { margin-top: 22px; }
+.block-title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); align-items: start; }
+.row input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); }
 .ex-name { font-weight: 500; }
 .ex-note { color: var(--muted); font-size: 14px; }
-.sr { font-size: 14px; color: var(--muted); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.sr { font: 500 14px var(--mono); white-space: nowrap; text-align: right; padding-top: 2px; }
 .row.done .ex-name { text-decoration: line-through; color: var(--muted); }
-.meta { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
-.tag { font: 500 11px var(--font); border-radius: 3px; padding: 0 6px; background: var(--orange-bg); color: var(--orange-fg); }
+.row.done .sr { color: var(--muted); }
+.row.ss { box-shadow: inset 3px 0 0 var(--warn); padding-left: 10px; }
+.meta { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.tag { font-size: 11px; color: var(--warn); border: 1px solid var(--warn); border-radius: 4px; padding: 0 6px; }
+.tag.core { color: var(--ok); border-color: var(--ok); }
 .vid { font-size: 13px; color: var(--accent); text-decoration: none; }
 .vid:hover { text-decoration: underline; }
-
-.rest-box { margin-top: 20px; padding: 16px; border-radius: 4px; background: var(--hover); }
-button.link { font: 400 13px var(--font); background: none; border: 0; color: var(--muted); cursor: pointer; padding: 12px 4px 0; text-decoration: underline; }
-
-.shoulder { margin-top: 28px; border-radius: 4px; padding: 16px; background: var(--hover); }
-.shoulder p { margin: 4px 0 0; font-size: 15px; }
-
-section.gloss { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); }
-.g-group { margin-top: 24px; }
-.g-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; margin-top: 10px; }
-.g-card { border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.g-card:hover { background: var(--hover); }
-.g-card p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
-.foot { margin-top: 40px; color: var(--muted); font-size: 14px; }
-
+.link { font: 500 13px var(--font); background: none; border: 0; color: var(--muted); cursor: pointer; padding: 14px 0 0; text-decoration: underline; }
+.cardio { margin-top: 22px; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+.cardio h3 { display: flex; gap: 8px; align-items: center; }
+.cardio p { margin-top: 4px; font-size: 15px; }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-top: 8px; }
+.g-card { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.g-card p { font-size: 14px; color: var(--muted); flex: 1; }
+.g-group { margin-top: 20px; }
+.calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+.stat { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+.stat .v { font: 600 20px var(--mono); }
+.input { font: 500 16px var(--font); border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 6px; padding: 6px 10px; width: 100px; }
+.meal { border-bottom: 1px solid var(--line); padding: 12px 2px; }
+.meal h3 { display: flex; justify-content: space-between; gap: 10px; }
+.meal ul { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
+.meal li { margin: 2px 0; }
+.foot { margin-top: 28px; font-size: 13px; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 480px) {
-  body { padding-block: 28px 72px; }
-  h1 { font-size: 32px; }
-  h2 { font-size: 26px; }
-  .tab { font-size: 14px; }
+  h1 { font-size: 26px; }
   .tab small { display: none; }
-  .row { grid-template-columns: 24px minmax(0, 1fr); }
+  .row { grid-template-columns: 26px minmax(0, 1fr); }
   .sr { grid-column: 2; text-align: left; }
 }
-
-html { background: var(--bg); -webkit-text-size-adjust: 100%; }
-html, body { margin: 0; }
-html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-body::before { display: none; }
-.tabs-band { top: 0; }
-* { -webkit-tap-highlight-color: transparent; }
-button, input, a { touch-action: manipulation; }
-#wake { display: block; margin-top: 10px; padding: 0; }
-@media (pointer: coarse) {
-  .row { grid-template-columns: 32px minmax(0, 1fr) auto; padding: 10px 4px; }
-  .row input[type=checkbox] { width: 22px; height: 22px; margin-top: 2px; }
-  .tab { padding-block: 12px 10px; }
-  .vid { padding: 4px 0; }
-}
-@media (pointer: coarse) and (max-width: 480px) { .row { grid-template-columns: 32px minmax(0, 1fr); } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="label">Plan semanal · 5 días</div>
-  <h1>Rutina UL + PPL</h1>
-  <p class="sub">Upper y Lower pesados para arrancar la semana, Push, Pull y Legs de volumen para cerrarla. Sesiones de 60 a 75 minutos con calentamiento funcional, planchas y pesa rusa para la zona media.</p>
+  <div class="top">
+    <div>
+      <div class="label" id="fecha"></div>
+      <h1>Rutina</h1>
+    </div>
+    <button class="btn" id="wake" type="button">Pantalla activa: no</button>
+  </div>
 
-  <button class="link" id="wake" type="button" hidden>Mantener pantalla encendida: no</button>
+  <div class="seg" role="tablist" id="seg"></div>
 
-  <div class="tabs-band"><div class="tabs" id="tabs" role="tablist" aria-label="Días de la semana"></div></div>
+  <div id="v-train">
+    <div id="semana"></div>
+    <div class="tabs-band"><div class="tabs" id="tabs" role="tablist" aria-label="Días"></div></div>
+    <main id="day"></main>
+  </div>
 
-  <main id="day"></main>
+  <div id="v-food" hidden></div>
+  <div id="v-vid" hidden></div>
 
-  <section class="gloss" id="glosario">
-    <div class="label">Videos y técnica</div>
-    <h2>Ejercicios funcionales y core</h2>
-    <p class="sub">Cada enlace abre en YouTube una búsqueda del ejercicio, así elegís el video que mejor te explique. En todos mirá primero la técnica y recién después sumá carga o repeticiones.</p>
-    <div id="gloss"></div>
-  </section>
-
-  <p class="foot">Semana 1: entrá con 2 repeticiones en reserva (RIR 2) y anotá las cargas. Desde la semana 2 retomás la sobrecarga progresiva: al llegar al tope del rango de repeticiones, subís el peso la semana siguiente.</p>
+  <p class="foot">Del 14/12 al 1/1 · UL + PPL · Lunes a viernes. Todo en máquinas, banco o sentado hasta que el kinesiólogo habilite cargas paradas.</p>
 </div>
 
 <script>
 var G = {
-  catcamel:  {n:"Cat-camel", q:"cat camel ejercicio movilidad columna", t:"Calentamiento", d:"En cuadrupedia, redondeás y arqueás la columna despacio, siguiendo la respiración."},
-  wgs:       {n:"World's greatest stretch", q:"world's greatest stretch ejercicio como hacerlo", t:"Calentamiento", d:"Estocada profunda, mano interna al piso y rotás el torso abriendo el brazo hacia el techo."},
-  deepsquat: {n:"Sentadilla profunda con pausa", q:"sentadilla profunda pausa movilidad cadera tobillo", t:"Calentamiento", d:"Bajás lo más profundo que puedas con la espalda neutra y te quedás 3 a 5 segundos empujando las rodillas hacia afuera."},
-  birddog:   {n:"Bird dog", q:"bird dog ejercicio core como hacerlo", t:"Calentamiento", d:"En cuadrupedia, extendés brazo y pierna contrarios sin rotar la cadera ni arquear la lumbar."},
-  deadbug:   {n:"Dead bug", q:"dead bug ejercicio core tecnica", t:"Calentamiento", d:"Boca arriba, brazos al techo y rodillas a 90 grados. Bajás brazo y pierna contrarios sin despegar la lumbar del piso."},
-  rotext:    {n:"Rotación externa con banda", q:"rotacion externa hombro con banda elastica", t:"Hombro", d:"Codo pegado al costado a 90 grados, rotás el antebrazo hacia afuera con control. Es el ejercicio clave para cuidar el manguito."},
-  wallslide: {n:"Wall slides", q:"wall slides ejercicio hombro escapula", t:"Hombro", d:"Espalda y antebrazos contra la pared, deslizás los brazos hacia arriba sin arquear la zona lumbar."},
-  hip9090:   {n:"90/90 de cadera", q:"90/90 cadera movilidad ejercicio", t:"Movilidad", d:"Sentado con ambas rodillas a 90 grados, pasás de un lado al otro rotando las caderas sin usar las manos."},
-  plank:     {n:"Plancha frontal en antebrazos", q:"plancha frontal antebrazos tecnica correcta", t:"Core", d:"Codos bajo los hombros, cuerpo en línea recta de cabeza a talones, glúteos y abdomen apretados. Mejor en antebrazos que en manos para cuidar el hombro."},
-  sideplank: {n:"Plancha lateral", q:"plancha lateral tecnica correcta oblicuos", t:"Core", d:"De costado sobre el antebrazo, subís la cadera hasta alinear el cuerpo y sostenés. Trabaja oblicuos y estabilidad lateral."},
-  halo:      {n:"Halo con pesa rusa", q:"kettlebell halo ejercicio pesa rusa tecnica", t:"Pesa rusa", d:"Con una pesa rusa liviana agarrada por los costados, la hacés circular alrededor de la cabeza con el abdomen firme. Si no te sale cómodo, lo salteás."},
-  goblet:    {n:"Sentadilla goblet con pesa rusa", q:"goblet squat pesa rusa tecnica correcta", t:"Pesa rusa", d:"Pesa rusa pegada al pecho, bajás profundo con el torso erguido y pausa de 2 a 3 segundos abajo. El peso al frente ayuda a mantener el tronco firme."},
-  swing:     {n:"Kettlebell swing", q:"kettlebell swing tecnica correcta principiantes", t:"Pesa rusa", d:"Bisagra de cadera, no sentadilla: la cadera empuja hacia adelante y la pesa sube por inercia hasta el pecho. Empezá liviano y con espalda neutra."},
-  ankle:     {n:"Movilidad de tobillo en pared", q:"movilidad de tobillo rodilla a la pared ejercicio", t:"Movilidad", d:"De frente a la pared, llevás la rodilla hacia adelante sin despegar el talón del piso. Mejora la profundidad de la sentadilla y el hack."},
+  catcamel:  {n:"Cat-camel", q:"cat camel ejercicio movilidad columna", t:"Calentamiento", d:"En cuadrupedia, redondeás y arqueás la columna despacio, siguiendo la respiración. Sin forzar el cuello: la cabeza acompaña, no tira."},
+  openbook:  {n:"Apertura torácica (open book)", q:"open book rotacion toracica ejercicio", t:"Calentamiento", d:"De costado con rodillas flexionadas, abrís el brazo de arriba hacia atrás rotando el torso. Seguí la mano con la mirada solo hasta donde el cuello esté cómodo."},
+  hip9090:   {n:"90/90 de cadera", q:"90/90 cadera movilidad ejercicio", t:"Calentamiento", d:"Sentado con ambas rodillas a 90 grados, pasás de un lado al otro rotando las caderas sin usar las manos."},
   glutebridge:{n:"Puente de glúteo", q:"puente de glúteo ejercicio tecnica activacion", t:"Calentamiento", d:"Boca arriba con rodillas flexionadas, subís la cadera apretando glúteos y bajás controlado, sin arquear la lumbar."},
-  openbook:  {n:"Apertura torácica (open book)", q:"open book rotacion toracica ejercicio", t:"Movilidad", d:"De costado con rodillas flexionadas, abrís el brazo de arriba hacia atrás rotando el torso y siguiendo la mano con la mirada."},
-  pallof:    {n:"Pallof press inestable (banda con peso colgado)", q:"pallof press banda con peso colgado inestable", t:"Core", d:"De costado a la banda a la altura del pecho, empujás las manos al frente y resistís que el torso rote. El peso colgado hace oscilar la banda y el core estabiliza todo el tiempo."},
-  trasnuca:  {n:"Extensión de tríceps tras nuca sentado", q:"extension de triceps tras nuca sentado mancuerna tecnica", t:"Técnica", d:"Sentado con respaldo, mancuerna o polea detrás de la cabeza, codos apuntando al frente y cerca de las orejas. Extendés los brazos sin arquear la espalda."},
-  crunch:    {n:"Crunch en polea", q:"crunch en polea alta tecnica abdominales", t:"Core", d:"De rodillas frente a la polea alta, con la cuerda junto a la cabeza, enrollás el torso llevando las costillas hacia la pelvis, sin tirar con los brazos."},
-  hollow:    {n:"Hollow hold", q:"hollow hold ejercicio core tecnica", t:"Core", d:"Boca arriba, brazos y piernas extendidos, hombros y piernas despegados del piso con la lumbar pegada."},
-  farmer:    {n:"Farmer walk", q:"farmer walk ejercicio caminata del granjero", t:"Core", d:"Caminás con una mancuerna pesada en cada mano, torso erguido y pasos cortos, sin inclinarte hacia los lados."},
-  chop:      {n:"Leñador en polea (wood chop)", q:"wood chop polea leñador ejercicio core", t:"Core", d:"Polea alta, tirás en diagonal hasta la cadera contraria rotando el tronco, con los brazos casi extendidos."},
-  legraise:  {n:"Elevación de piernas", q:"elevacion de piernas core tecnica sin balanceo", t:"Core", d:"Subís las piernas controladas, boca arriba o colgado, sin balancearte y con la lumbar apoyada."},
-  facepull:  {n:"Face pull", q:"face pull polea tecnica hombro posterior", t:"Técnica", d:"Polea a la altura de la cara, tirás la cuerda hacia la frente abriendo los codos y juntando las escápulas."}
+  rotext:    {n:"Rotación externa con banda", q:"rotacion externa hombro con banda elastica", t:"Hombro", d:"Codo pegado al costado a 90 grados, rotás el antebrazo hacia afuera con control. Cuida el manguito."},
+  wallslide: {n:"Wall slides", q:"wall slides ejercicio hombro escapula", t:"Hombro", d:"Espalda y antebrazos contra la pared, deslizás los brazos hacia arriba sin arquear la lumbar."},
+  plank:     {n:"Plancha frontal en antebrazos", q:"plancha frontal antebrazos tecnica correcta", t:"Core", d:"Codos bajo los hombros, cuerpo en línea recta, glúteos y abdomen apretados. Mirada al piso, cuello largo y neutro."},
+  sideplank: {n:"Plancha lateral", q:"plancha lateral tecnica correcta oblicuos", t:"Core", d:"De costado sobre el antebrazo, subís la cadera hasta alinear el cuerpo y sostenés. Trabaja oblicuos y estabilidad lateral."},
+  deadbug:   {n:"Dead bug", q:"dead bug ejercicio core tecnica", t:"Core", d:"Boca arriba, brazos al techo y rodillas a 90 grados. Bajás brazo y pierna contrarios sin despegar la lumbar del piso."},
+  birddog:   {n:"Bird dog", q:"bird dog ejercicio core como hacerlo", t:"Core", d:"En cuadrupedia, extendés brazo y pierna contrarios sin rotar la cadera ni arquear la lumbar. Cuello alineado con la columna."},
+  hollow:    {n:"Hollow hold con cabeza apoyada", q:"hollow hold ejercicio core tecnica", t:"Core", d:"Boca arriba, piernas extendidas y despegadas del piso con la lumbar pegada. La cabeza queda apoyada para no cargar el cuello."},
+  legraise:  {n:"Elevación de piernas", q:"elevacion de piernas boca arriba core tecnica", t:"Core", d:"Boca arriba, subís las piernas controladas y bajás sin tocar el piso, con la lumbar apoyada y la cabeza relajada."},
+  pallof:    {n:"Pallof sentado", q:"pallof press sentado banda core", t:"Core", d:"Sentado de costado a la banda o polea a la altura del pecho, empujás las manos al frente y resistís que el torso rote."}
 };
 
 var WARM_UP = [
-  {k:"catcamel", sr:"x8"},
-  {k:"openbook", sr:"x6 por lado"},
-  {k:"rotext", sr:"x12"},
-  {k:"wallslide", sr:"x10"},
-  {k:"plank", sr:"2 x 30 s", core:1},
-  {k:"sideplank", sr:"2 x 20 s por lado", core:1},
-  {k:"halo", sr:"x6 por sentido", core:1}
+  {k:"catcamel", sr:"x8"}, {k:"openbook", sr:"x6 por lado"}, {k:"rotext", sr:"x12"}, {k:"wallslide", sr:"x10"}
 ];
 var WARM_LOW = [
-  {k:"hip9090", sr:"x6 por lado"},
-  {k:"ankle", sr:"x8 por lado"},
-  {k:"wgs", sr:"x5 por lado"},
-  {k:"goblet", sr:"x8 con pausa", core:1},
-  {k:"swing", sr:"2 x 12", core:1},
-  {k:"glutebridge", sr:"x12"},
-  {k:"plank", sr:"2 x 30 s", core:1},
-  {k:"sideplank", sr:"2 x 20 s por lado", core:1}
+  {k:"catcamel", sr:"x8"}, {k:"hip9090", sr:"x6 por lado"}, {k:"glutebridge", sr:"x12"}, {k:"rotext", sr:"x12"}
 ];
 
 var DAYS = [
-  {d:"Lun", name:"Upper", kind:"Pesado", w:"up",
-   abs:[{k:"crunch", sr:"3 x 12-15"}, {k:"hollow", sr:"3 x 20-30 s"}, {k:"pallof", sr:"3 x 10 por lado"}],
+  {d:"Lun", name:"Upper", kind:"Pesado", w:"up", min:"60-70 min",
+   core:[{k:"plank", sr:"2 x 30 s"}, {k:"deadbug", sr:"2 x 8 por lado"}, {k:"pallof", sr:"3 x 10 por lado"}],
    ex:[
-    {n:"Press Hammer", sr:"3 x 6-8", note:"Compuesto principal de pecho", main:1},
-    {n:"Remo T", sr:"3 x 6-8", note:"Compuesto principal de espalda", main:1},
-    {n:"Jalón al pecho", sr:"2 x 8-10"},
-    {n:"Vuelos laterales en polea", sr:"3 x 10-15", note:"Hasta la altura del hombro"},
-    {n:"Face pull", sr:"2 x 12-15", fn:"facepull", note:"Podés alternar con posterior en polea"},
-    {n:"Curl barra W", sr:"2 x 8-10", ss:"A"},
-    {n:"Extensión de tríceps en polea", sr:"2 x 8-10", ss:"A"}
-   ]},
-  {d:"Mar", name:"Lower", kind:"Pesado", w:"low",
-   abs:[{k:"hollow", sr:"3 x 20-30 s"}, {k:"legraise", sr:"3 x 10-12"}],
+    {n:"Press Hammer o press inclinado en máquina", sr:"3 x 6-8", note:"Compuesto principal de pecho", main:1},
+    {n:"Remo con apoyo en pecho", sr:"3 x 6-8", note:"Compuesto principal de espalda", main:1},
+    {n:"Jalón al pecho sentado", sr:"3 x 8-10"},
+    {n:"Vuelos laterales sentado con mancuernas", sr:"3 x 10-15", note:"Hasta la altura del hombro"},
+    {n:"Posterior en máquina", sr:"2 x 12-15"},
+    {n:"Curl Scott", sr:"2 x 8-10", ss:1},
+    {n:"Extensión de tríceps en máquina sentado", sr:"2 x 8-10", ss:1}
+   ],
+   cardio:{t:"Intervalos suaves", dur:"15-20 min", d:"Después de las pesas. 1 min rápido y 2 min suave en cinta inclinada o trote liviano. Si te carga el cuello, hacelo en bici o caminata inclinada."}},
+  {d:"Mar", name:"Lower", kind:"Pesado", w:"low", min:"60-70 min",
+   core:[{k:"hollow", sr:"3 x 20-30 s"}, {k:"legraise", sr:"3 x 10-12"}],
    ex:[
-    {n:"Hack Squat", sr:"3 x 6-8", note:"Compuesto principal", main:1},
-    {n:"Peso muerto", sr:"3 x 6-8", note:"Espalda neutra. Si lo sentís pesado, bajá a 3 x 5-6", main:1},
-    {n:"Sillón isquio", sr:"2 x 10-12"},
-    {n:"Gemelos", sr:"3 x 10-12", note:"Pausa abajo"},
-    {n:"Aductores", sr:"2 x 10-12"}
-   ]},
-  {d:"Mié", rest:true, name:"Descanso", note:"Recuperación. Si querés, 10 minutos de movilidad suave: cat-camel, 90/90 de cadera y apertura torácica.", opt:["catcamel","hip9090","openbook"]},
-  {d:"Jue", name:"Push", kind:"Volumen", w:"up",
-   abs:[{k:"farmer", sr:"3 x 30 m"}],
+    {n:"Prensa 45°", sr:"4 x 6-8", note:"Compuesto principal", main:1},
+    {n:"Prensa con pies altos y abiertos", sr:"3 x 8-10", note:"Enfoque glúteo e isquio. Reemplaza al hip thrust"},
+    {n:"Curl femoral sentado", sr:"3 x 8-10"},
+    {n:"Sillón cuádriceps", sr:"3 x 10-12"},
+    {n:"Gemelos sentado", sr:"4 x 10-15", note:"Pausa abajo"},
+    {n:"Aductores", sr:"2 x 12", ss:1},
+    {n:"Abductores", sr:"2 x 12", ss:1}
+   ],
+   cardio:{t:"Caminata fácil", dur:"10-15 min", d:"Después de las pesas, a ritmo cómodo, para soltar las piernas."}},
+  {d:"Mié", name:"Push", kind:"Volumen", w:"up", min:"55-65 min",
+   core:[{k:"sideplank", sr:"3 x 20-30 s por lado"}, {k:"deadbug", sr:"3 x 8 por lado"}],
    ex:[
     {n:"Press Hammer", sr:"3 x 8-10", main:1},
-    {n:"Chest Fly", sr:"3 x 10-12"},
-    {n:"Vuelos laterales con mancuerna", sr:"3 x 12-15", note:"Hasta la altura del hombro"},
-    {n:"Tríceps en polea (cuerda)", sr:"3 x 8-12", ss:"A"},
-    {n:"Extensión tras nuca sentado", sr:"2 x 10-12", ss:"A", fn:"trasnuca", note:"Peso moderado y recorrido controlado"}
-   ]},
-  {d:"Vie", name:"Pull", kind:"Volumen", w:"up",
-   abs:[{k:"chop", sr:"3 x 10 por lado"}],
+    {n:"Chest fly en máquina", sr:"3 x 10-12"},
+    {n:"Vuelos laterales en polea sentado", sr:"3 x 12-15", note:"Hasta la altura del hombro"},
+    {n:"Tríceps en máquina sentado", sr:"3 x 8-12", ss:1},
+    {n:"Extensión tras nuca sentado", sr:"2 x 10-12", ss:1}
+   ],
+   cardio:{t:"Zona 2", dur:"25-30 min", d:"Después de las pesas. Caminata inclinada o trote suave, a un ritmo en el que podés hablar sin cortar las frases."}},
+  {d:"Jue", name:"Pull", kind:"Volumen", w:"up", min:"60-70 min",
+   core:[{k:"birddog", sr:"3 x 8 por lado"}, {k:"pallof", sr:"3 x 10 por lado"}],
    ex:[
-    {n:"Jalón cerrado", sr:"3 x 8-10", main:1},
-    {n:"Remo abierto con barra libre", sr:"3 x 8-10", note:"Codos controlados y hombros atrás, sin adelantarlos", main:1},
-    {n:"Remo Gironda", sr:"2 x 10-12"},
-    {n:"Posterior en máquina o polea", sr:"3 x 12-15"},
-    {n:"Curl Scott", sr:"3 x 8-10", ss:"A"},
-    {n:"Martillo en polea", sr:"2 x 10-12", ss:"A"},
-    {n:"Vuelos laterales en polea", sr:"2 x 12-15"}
-   ]},
-  {d:"Sáb", name:"Legs", kind:"Volumen", w:"low",
-   abs:[{k:"legraise", sr:"3 x 10-12"}],
+    {n:"Jalón cerrado sentado", sr:"3 x 8-10", main:1},
+    {n:"Remo con apoyo en pecho, agarre abierto", sr:"3 x 8-10", main:1},
+    {n:"Remo en máquina", sr:"2 x 10-12"},
+    {n:"Posterior en máquina", sr:"3 x 12-15"},
+    {n:"Curl Scott", sr:"2 x 10-12", ss:1},
+    {n:"Martillo sentado en banco inclinado", sr:"2 x 10-12", ss:1},
+    {n:"Vuelos laterales en polea sentado", sr:"2 x 12-15"}
+   ],
+   cardio:{t:"Zona 2", dur:"30 min", d:"Después de las pesas. Caminata inclinada, bici o trote suave. Misma regla: ritmo en el que podés hablar."}},
+  {d:"Vie", name:"Legs", kind:"Volumen", w:"low", min:"55-65 min",
+   core:[{k:"hollow", sr:"2 x 20-30 s"}, {k:"legraise", sr:"3 x 10-12"}],
    ex:[
-    {n:"Hack Squat o prensa", sr:"3 x 8-10", note:"Más liviano que el martes", main:1},
+    {n:"Prensa 45°", sr:"3 x 8-10", note:"Más liviana que el martes", main:1},
     {n:"Sillón cuádriceps", sr:"3 x 10-12"},
-    {n:"Sillón isquio", sr:"3 x 10-12"},
-    {n:"Aductores", sr:"2 x 10-12", ss:"A"},
-    {n:"Vuelos laterales con mancuerna", sr:"2 x 12-15", ss:"A"},
-    {n:"Gemelos", sr:"3 x 12-15"}
-   ]},
-  {d:"Dom", rest:true, name:"Descanso", note:"Recuperación completa. Dormí tus horas y dejá el día libre de gimnasio.", opt:[]}
+    {n:"Curl femoral", sr:"3 x 10-12"},
+    {n:"Extensión de cadera en máquina o patada de glúteo en polea", sr:"3 x 10-12", note:"Apoyado en el aparato"},
+    {n:"Aductores", sr:"2 x 12-15", ss:1},
+    {n:"Abductores", sr:"2 x 12-15", ss:1},
+    {n:"Gemelos sentado", sr:"3 x 12-15"}
+   ],
+   cardio:{t:"Caminata", dur:"15 min", d:"Después de las pesas, sin correr. Cierra la semana de entrenamiento."}},
+  {d:"Sáb", rest:true, name:"Descanso activo", note:"Si tenés ganas, caminata libre de 30 a 40 minutos a paso cómodo. Sin pesas.", opt:["catcamel","hip9090","openbook"]},
+  {d:"Dom", rest:true, name:"Descanso", note:"Recuperación completa. Dormí tus horas y mantené los pasos diarios (objetivo 8.000 a 10.000).", opt:[]}
+];
+
+var WEEKS = [
+  {t:"Semana 1 · Reingreso", r:"14 al 18 de diciembre", ic:"🟢", d:"Cargas al 90% de tus últimos pesos y RIR 2-3 (te quedan 2 o 3 repeticiones en reserva). En los ejercicios nuevos buscás el peso de trabajo y anotás. No subas peso esta semana."},
+  {t:"Semana 2 · Vuelta a tus cargas", r:"21 al 25 de diciembre", ic:"🟡", d:"Volvés a tus pesos previos con RIR 1-2. Si en un ejercicio llegaste al tope de repeticiones en todas las series, ya podés subir. El 24 y el 25 son feriados: si no podés entrenar esos días, movelos al 22 o 23."},
+  {t:"Semana 3 · Progresión fuerte", r:"28 de diciembre al 1 de enero", ic:"🔴", d:"Subís 2,5 a 5% en compuestos donde llegaste al tope del rango. Última serie de cada compuesto con RIR 0-1. Antes de Pinamar anotá pesos, medidas y peso corporal. El 1/1 es feriado: si no podés, movelo al 31."}
 ];
 
 var FULL = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
-var store = {done:{}, tab:null};
-try { var s = localStorage.getItem("rutina-ul-ppl"); if (s) store = JSON.parse(s) || store; } catch (e) {}
-function save() { try { localStorage.setItem("rutina-ul-ppl", JSON.stringify(store)); } catch (e) {} }
+var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+var store = {done:{}, tab:null, view:"train", peso:""};
+try { var s = localStorage.getItem("rutina-dic26"); if (s) store = Object.assign(store, JSON.parse(s) || {}); } catch (e) {}
+function save() { try { localStorage.setItem("rutina-dic26", JSON.stringify(store)); } catch (e) {} }
 function yt(q) { return "https://www.youtube.com/results?search_query=" + encodeURIComponent(q); }
 function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function vid(q) { return '<a class="vid" target="_blank" rel="noopener" href="' + yt(q) + '">▶ Video</a>'; }
 
-var today = (new Date().getDay() + 6) % 7;
+var now = new Date();
+var today = (now.getDay() + 6) % 7;
 var cur = (typeof store.tab === "number") ? store.tab : today;
+document.getElementById("fecha").textContent = FULL[today] + " " + now.getDate() + " de " + MESES[now.getMonth()];
+
+var start = new Date(2026, 11, 14), diff = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000);
+var wk = Math.max(0, Math.min(2, Math.floor(diff / 7)));
+var wkKey = "s" + Math.floor(diff / 7);
+
+function renderSeg() {
+  var box = document.getElementById("seg"); box.innerHTML = "";
+  [["train","Entreno"],["food","Comidas"],["vid","Videos"]].forEach(function (x) {
+    var b = el("button", "", x[1]); b.type = "button";
+    b.setAttribute("role", "tab"); b.setAttribute("aria-selected", store.view === x[0] ? "true" : "false");
+    b.onclick = function () { store.view = x[0]; save(); showView(); renderSeg(); };
+    box.appendChild(b);
+  });
+}
+function showView() {
+  document.getElementById("v-train").hidden = store.view !== "train";
+  document.getElementById("v-food").hidden = store.view !== "food";
+  document.getElementById("v-vid").hidden = store.view !== "vid";
+}
+
+function renderSemana() {
+  var w = WEEKS[wk], box = document.getElementById("semana"); box.innerHTML = "";
+  var late = diff > 18 || diff < 0;
+  if (diff < 0) { box.appendChild(el("div", "callout", "<span class='ic'>🗓️</span><div><b>Empieza el lunes 14/12</b><br>" + WEEKS[0].d + "</div>")); return; }
+  if (late) { box.appendChild(el("div", "callout", "<span class='ic'>🏖️</span><div><b>Plan terminado</b><br>Para enero en Pinamar armamos el modo prime. Mientras tanto, seguí con las cargas de la semana 3.</div>")); return; }
+  box.appendChild(el("div", "callout", "<span class='ic'>" + w.ic + "</span><div><b>" + w.t + "</b> <span class='muted'>(" + w.r + ")</span><br>" + w.d + "</div>"));
+}
 
 function renderTabs() {
   var box = document.getElementById("tabs"); box.innerHTML = "";
   DAYS.forEach(function (d, i) {
-    var b = el("button", "tab" + (d.rest ? " rest" : ""), d.d + "<small>" + (d.rest ? "libre" : d.name) + "</small>");
-    b.setAttribute("role", "tab"); b.setAttribute("aria-selected", i === cur ? "true" : "false");
+    var b = el("button", "tab" + (i === today ? " today" : ""), d.d + "<small>" + (d.rest ? "libre" : d.name) + "</small>");
+    b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", i === cur ? "true" : "false");
     b.onclick = function () { cur = i; store.tab = i; save(); renderTabs(); renderDay(); };
     box.appendChild(b);
   });
 }
 
-function videoLink(k) { return '<a class="vid" target="_blank" rel="noopener" href="' + yt(G[k].q) + '">▶ Ver video</a>'; }
-
-function renderDay() {
-  var d = DAYS[cur], box = document.getElementById("day"); box.innerHTML = "";
-  var head = el("div", "day-head");
-  head.appendChild(el("div", "", '<div class="label">' + FULL[cur] + (cur === today ? " · hoy" : "") + '</div><h2>' + d.name + '</h2>'));
-  if (d.rest) {
-    box.appendChild(head);
-    var rb = el("div", "rest-box", "<p style='margin:0'>" + d.note + "</p>");
-    if (d.opt.length) {
-      var links = d.opt.map(function (k) { return '<li>' + G[k].n + ' · ' + videoLink(k) + '</li>'; }).join("");
-      rb.appendChild(el("ul", "", links));
-      rb.lastChild.style.cssText = "margin:12px 0 0;padding-left:20px;display:grid;gap:6px";
-    }
-    box.appendChild(rb); return;
-  }
-  var p = el("div", "pills");
-  p.appendChild(el("span", "pill " + (d.kind === "Pesado" ? "heavy" : ""), d.kind));
-  p.appendChild(el("span", "pill", "60-75 min"));
-  head.appendChild(p); box.appendChild(head);
-
-  // calentamiento
-  var wk = (d.w === "low" ? WARM_LOW : WARM_UP).concat((d.abs || []).map(function (a) { return {k:a.k, sr:a.sr, core:1}; }));
-  var wb = el("div", "block");
-  wb.appendChild(el("div", "block-title", "<h3>Calentamiento y abdominales (" + (d.w === "low" ? "piernas" : "tren superior") + ")</h3><span class='label'>Al principio</span>"));
-  wk.forEach(function (w, j) { wb.appendChild(rowFor("w" + cur + "-" + j, G[w.k].n, w.sr, null, w.k, !!w.core, false)); });
-  box.appendChild(wb);
-
-  // trabajo principal
-  var mb = el("div", "block");
-  mb.appendChild(el("div", "block-title", "<h3>Trabajo principal</h3><span class='label'>Compuestos 2 min · accesorios 60-90 s</span>"));
-  d.ex.forEach(function (x, j) { mb.appendChild(rowFor("e" + cur + "-" + j, x.n, x.sr, x.note, x.fn, x.core, x.ss)); });
-  box.appendChild(mb);
-
-  var rs = el("button", "link", "Reiniciar checks del día");
-  rs.onclick = function () { Object.keys(store.done).forEach(function (k) { if (k.indexOf("-") > 0 && (k.charAt(1) + "") === String(cur) && (k.charAt(0) === "w" || k.charAt(0) === "e")) delete store.done[k]; }); save(); renderDay(); };
-  box.appendChild(rs);
-
-}
-
-function rowFor(key, name, sr, note, fn, core, ss) {
+function rowFor(key, name, sr, note, q, tagHtml, ss) {
   var r = el("div", "row" + (store.done[key] ? " done" : "") + (ss ? " ss" : ""));
-  var cb = el("input"); cb.type = "checkbox"; cb.id = key; cb.checked = !!store.done[key];
+  var cb = el("input"); cb.type = "checkbox"; cb.checked = !!store.done[key];
   cb.setAttribute("aria-label", "Marcar " + name);
   cb.onchange = function () { if (cb.checked) store.done[key] = 1; else delete store.done[key]; save(); r.classList.toggle("done", cb.checked); };
   r.appendChild(cb);
-  var n = el("div", "");
-  n.appendChild(el("div", "ex-name", name));
+  var n = el("div", ""); n.appendChild(el("div", "ex-name", name));
   if (note) n.appendChild(el("div", "ex-note", note));
   r.appendChild(n);
   r.appendChild(el("div", "sr", sr));
-  var tags = [];
-  if (ss) tags.push('<span class="tag">SUPERSERIE · sin descanso entre los dos</span>');
-  if (core) tags.push('<span class="tag">CORE</span>');
-  if (fn) tags.push(videoLink(fn));
-  if (tags.length) r.appendChild(el("div", "meta", tags.join("")));
+  var tags = (tagHtml || "") + (q ? vid(q) : "");
+  if (tags) r.appendChild(el("div", "meta", tags));
   return r;
 }
 
-function renderGloss() {
-  var order = ["Calentamiento","Hombro","Movilidad","Core","Pesa rusa","Técnica"];
-  var box = document.getElementById("gloss");
-  order.forEach(function (t) {
-    var g = el("div", "g-group", "<h3>" + t + "</h3>");
-    var grid = el("div", "g-grid");
+function renderDay() {
+  var d = DAYS[cur], box = document.getElementById("day"); box.innerHTML = "";
+  var head = el("div", "day-head", '<div class="label">' + FULL[cur] + (cur === today ? " · hoy" : "") + '</div><h2>' + d.name + '</h2>');
+  box.appendChild(head);
+  if (d.rest) {
+    var rb = el("div", "callout", "<span class='ic'>😴</span><div>" + d.note + "</div>");
+    box.appendChild(rb);
+    if (d.opt.length) {
+      var ul = el("ul", "", d.opt.map(function (k) { return "<li>" + G[k].n + " · " + vid(G[k].q) + "</li>"; }).join(""));
+      ul.style.cssText = "margin:12px 0 0;padding-left:20px;display:grid;gap:6px";
+      box.appendChild(el("div", "label", "Movilidad opcional (10 min)")); box.lastChild.style.marginTop = "14px";
+      box.appendChild(ul);
+    }
+    return;
+  }
+  head.appendChild(el("div", "pills", '<span class="pill ' + (d.kind === "Pesado" ? "heavy" : "") + '">' + d.kind + '</span><span class="pill">' + d.min + '</span><span class="pill">+ ' + d.cardio.dur + ' cardio</span>'));
+
+  var pre = el("div", "block");
+  pre.appendChild(el("div", "block-title", "<h3>Calentamiento y core (" + (d.w === "low" ? "piernas" : "tren superior") + ")</h3><span class='label'>Al principio</span>"));
+  (d.w === "low" ? WARM_LOW : WARM_UP).forEach(function (w, j) { pre.appendChild(rowFor(wkKey + "w" + cur + "-" + j, G[w.k].n, w.sr, null, G[w.k].q, "", false)); });
+  d.core.forEach(function (c, j) { pre.appendChild(rowFor(wkKey + "c" + cur + "-" + j, G[c.k].n, c.sr, null, G[c.k].q, '<span class="tag core">CORE</span>', false)); });
+  box.appendChild(pre);
+
+  var mb = el("div", "block");
+  mb.appendChild(el("div", "block-title", "<h3>Trabajo principal</h3><span class='label'>Compuestos 2 min · accesorios 60-90 s</span>"));
+  d.ex.forEach(function (x, j) {
+    mb.appendChild(rowFor(wkKey + "e" + cur + "-" + j, x.n, x.sr, x.note, x.n + " técnica", x.ss ? '<span class="tag">SUPERSERIE · sin descanso entre los dos</span>' : "", x.ss));
+  });
+  box.appendChild(mb);
+
+  box.appendChild(el("div", "cardio", "<h3>🚶 " + d.cardio.t + " · " + d.cardio.dur + "</h3><p>" + d.cardio.d + "</p>"));
+
+  var rs = el("button", "link", "Reiniciar checks del día"); rs.type = "button";
+  rs.onclick = function () {
+    Object.keys(store.done).forEach(function (k) { if (k.indexOf(wkKey) === 0 && /^s\d+[wce](\d)-/.test(k) && k.match(/^s\d+[wce](\d)-/)[1] === String(cur)) delete store.done[k]; });
+    save(); renderDay();
+  };
+  box.appendChild(rs);
+}
+
+function renderFood() {
+  var box = document.getElementById("v-food"); box.innerHTML = "";
+  box.appendChild(el("div", "day-head", '<div class="label">Plan de comidas</div><h2>Bajar grasa y ganar músculo</h2>'));
+  box.appendChild(el("div", "callout", "<span class='ic'>🎯</span><div>Déficit leve, proteína alta y carbohidratos cerca del entrenamiento. Ingresá tu peso y te calcula los objetivos del día. Son valores de partida: ajustá según cómo se mueve tu peso.</div>"));
+
+  var c = el("div", "block");
+  c.appendChild(el("div", "block-title", "<h3>Tus objetivos diarios</h3>"));
+  var inp = el("div", "", "<label class='muted' style='font-size:14px'>Peso (kg) </label>");
+  inp.style.marginTop = "10px";
+  var i = el("input", "input"); i.type = "number"; i.inputMode = "decimal"; i.step = "0.1"; i.placeholder = "ej: 75"; i.value = store.peso || "";
+  inp.appendChild(i); c.appendChild(inp);
+  var out = el("div", "calc"); c.appendChild(out);
+  function calc() {
+    var p = parseFloat(String(i.value).replace(",", "."));
+    store.peso = i.value; save();
+    if (!(p > 30 && p < 250)) { out.innerHTML = ""; return; }
+    var kcal = Math.round(p * 28 / 50) * 50, pr = Math.round(p * 2), fa = Math.round(p * 0.9), ch = Math.round((kcal - pr * 4 - fa * 9) / 4);
+    out.innerHTML = "<div class='stat'><div class='label'>Calorías</div><div class='v'>" + kcal + "</div></div>" +
+      "<div class='stat'><div class='label'>Proteína (g)</div><div class='v'>" + pr + "</div></div>" +
+      "<div class='stat'><div class='label'>Carbos (g)</div><div class='v'>" + ch + "</div></div>" +
+      "<div class='stat'><div class='label'>Grasas (g)</div><div class='v'>" + fa + "</div></div>";
+  }
+  i.oninput = calc; calc();
+  c.appendChild(el("p", "label", "Calorías = peso x 28. Proteína = peso x 2. Grasas = peso x 0,9. Carbos = lo que sobra. Pesate en ayunas y comparás el promedio semanal: lo ideal es bajar 0,25 a 0,5 kg por semana. Si no baja, restá 100 a 150 kcal de carbos. Si baja más de 0,7 kg por semana, sumá 150 kcal."));
+  c.lastChild.style.marginTop = "10px";
+  box.appendChild(c);
+
+  var meals = [
+    ["Desayuno", "45 a 60 min antes de entrenar", ["Café o mate con 2 tostadas integrales, huevo o queso untable descremado y una banana", "O yogur griego con avena y fruta"]],
+    ["Post entreno y almuerzo", "Comida más grande del día", ["150 a 200 g de pollo, carne magra (nalga, peceto, lomo) o pescado", "1 taza cocida de arroz, papa o fideos", "Ensalada o verdura cocida"]],
+    ["Merienda", "", ["Yogur proteico o leche descremada con fruta", "Puñado de frutos secos, o tostada con pavita y queso"]],
+    ["Cena", "Más liviana", ["Proteína: huevos, pollo, pescado o carne magra", "Verduras abundantes", "Batata, papa o legumbres en porción chica"]],
+    ["Antes de dormir (opcional)", "", ["Yogur griego o queso cottage"]]
+  ];
+  var mb = el("div", "block"); mb.appendChild(el("div", "block-title", "<h3>Un día tipo</h3><span class='label'>Entrenás a la mañana</span>"));
+  meals.forEach(function (m) {
+    mb.appendChild(el("div", "meal", "<h3><span>" + m[0] + "</span><span class='label'>" + m[1] + "</span></h3><ul>" + m[2].map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"));
+  });
+  box.appendChild(mb);
+
+  var rules = [
+    "Repartí la proteína en 4 comidas, de 30 a 40 g cada una.",
+    "Creatina: 3 a 5 g por día, todos los días, sin fase de carga. Con cualquier comida.",
+    "Agua: 2 a 3 litros por día. Un poco más los días de cardio.",
+    "Pasos: 8.000 a 10.000 por día, incluso los descansos.",
+    "Dormí 7 a 8 horas: es donde se recupera el músculo.",
+    "Fin de semana: una comida libre, no un día libre.",
+    "Navidad y Año Nuevo: comé normal en la mesa y el resto del día seguí el plan. No compenses salteando comidas.",
+    "Si no comés carne: huevos, lácteos descremados, atún y legumbres con arroz cubren la proteína."
+  ];
+  var rb = el("div", "block"); rb.appendChild(el("div", "block-title", "<h3>Reglas simples</h3>"));
+  rb.appendChild(el("ul", "", rules.map(function (x) { return "<li style='margin:6px 0'>" + x + "</li>"; }).join("")));
+  rb.lastChild.style.cssText = "padding-left:20px;margin:10px 0 0;font-size:15px";
+  box.appendChild(rb);
+}
+
+function renderVid() {
+  var box = document.getElementById("v-vid"); box.innerHTML = "";
+  box.appendChild(el("div", "day-head", '<div class="label">Videos y técnica</div><h2>Calentamiento y core</h2>'));
+  box.appendChild(el("p", "muted", "Cada enlace abre en YouTube una búsqueda del ejercicio. Mirá primero la técnica y recién después sumá carga."));
+  ["Calentamiento","Hombro","Core"].forEach(function (t) {
+    var g = el("div", "g-group", "<h3>" + t + "</h3>"), grid = el("div", "g-grid");
     Object.keys(G).forEach(function (k) {
       if (G[k].t !== t) return;
-      grid.appendChild(el("div", "g-card", "<strong>" + G[k].n + "</strong><p>" + G[k].d + "</p>" + videoLink(k)));
+      grid.appendChild(el("div", "g-card", "<strong>" + G[k].n + "</strong><p>" + G[k].d + "</p>" + vid(G[k].q)));
     });
     g.appendChild(grid); box.appendChild(g);
   });
 }
 
-renderTabs(); renderDay(); renderGloss();
-
-// pantalla encendida y modo sin conexión
-var wl = null;
-function wakeLabel() { var b = document.getElementById("wake"); if (b) b.textContent = "Mantener pantalla encendida: " + (store.wake ? "sí" : "no"); }
-function wakeOn() { try { navigator.wakeLock.request("screen").then(function (l) { wl = l; }).catch(function () {}); } catch (e) {} }
-function wakeOff() { try { if (wl) { wl.release(); wl = null; } } catch (e) {} }
-(function () {
-  var b = document.getElementById("wake");
-  if (b && "wakeLock" in navigator) {
-    b.hidden = false; wakeLabel();
-    if (store.wake) wakeOn();
-    b.onclick = function () { store.wake = !store.wake; save(); wakeLabel(); if (store.wake) wakeOn(); else wakeOff(); };
-    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && store.wake) wakeOn(); });
+var lock = null, wb = document.getElementById("wake");
+function wakeLabel() { wb.textContent = "Pantalla activa: " + (lock ? "sí" : "no"); wb.classList.toggle("on", !!lock); }
+wb.onclick = function () {
+  if (!("wakeLock" in navigator)) { wb.textContent = "No disponible"; return; }
+  if (lock) { lock.release(); lock = null; wakeLabel(); return; }
+  navigator.wakeLock.request("screen").then(function (l) { lock = l; l.addEventListener("release", function () { lock = null; wakeLabel(); }); wakeLabel(); }).catch(function () { wb.textContent = "No disponible"; });
+};
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "visible" && wb.classList.contains("on") && !lock && "wakeLock" in navigator) {
+    navigator.wakeLock.request("screen").then(function (l) { lock = l; wakeLabel(); }).catch(function () {});
   }
-  if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); }); }
-})();
+});
+
+renderSeg(); showView(); renderSemana(); renderTabs(); renderDay(); renderFood(); renderVid();
+if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
 </script>
 </body>
 </html>
