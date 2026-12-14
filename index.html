@@ -351,13 +351,14 @@ function renderFood() {
   box.appendChild(c);
 
   var meals = [
-    ["Desayuno", "45 a 60 min antes de entrenar", ["Café o mate con 2 tostadas integrales, huevo o queso untable descremado y una banana", "O yogur griego con avena y fruta"]],
-    ["Post entreno y almuerzo", "Comida más grande del día", ["150 a 200 g de pollo, carne magra (nalga, peceto, lomo) o pescado", "1 taza cocida de arroz, papa o fideos", "Ensalada o verdura cocida"]],
-    ["Merienda", "", ["Yogur proteico o leche descremada con fruta", "Puñado de frutos secos, o tostada con pavita y queso"]],
-    ["Cena", "Más liviana", ["Proteína: huevos, pollo, pescado o carne magra", "Verduras abundantes", "Batata, papa o legumbres en porción chica"]],
+    ["Desayuno", "8 a 9 h", ["Café o mate con 2 tostadas integrales, huevos o queso untable descremado y una fruta", "O yogur griego con avena y fruta"]],
+    ["Almuerzo (pre entreno)", "13 a 13:30 h, comida más grande", ["150 a 200 g de pollo, carne magra (nalga, peceto, lomo) o pescado", "1 taza cocida de arroz, papa o fideos", "Ensalada o verdura cocida"]],
+    ["Colación pre entreno", "30 a 60 min antes, 14 a 14:30 h", ["Banana o tostada con mermelada o dulce de leche, con café o mate", "Si el almuerzo fue tarde o liviano, sumá un yogur"]],
+    ["Post entreno", "Dentro de la hora, 17 a 18 h", ["Yogur proteico, o leche con proteína en polvo, con fruta", "O un sándwich de pollo o pavita con queso"]],
+    ["Cena", "20 a 21:30 h", ["Proteína: huevos, pollo, pescado o carne magra", "Verduras abundantes", "Batata, arroz o papa en porción media: es tu recarga de después del entreno"]],
     ["Antes de dormir (opcional)", "", ["Yogur griego o queso cottage"]]
   ];
-  var mb = el("div", "block"); mb.appendChild(el("div", "block-title", "<h3>Un día tipo</h3><span class='label'>Entrenás a la mañana</span>"));
+  var mb = el("div", "block"); mb.appendChild(el("div", "block-title", "<h3>Un día tipo</h3><span class='label'>Entrenás de 15 a 17 h</span>"));
   meals.forEach(function (m) {
     mb.appendChild(el("div", "meal", "<h3><span>" + m[0] + "</span><span class='label'>" + m[1] + "</span></h3><ul>" + m[2].map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"));
   });
